@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grade-client
+  namespace: grade-demo
+spec:
+  selector:
+    matchLabels:
+      app: grade-client
+  template:
+    metadata:
+      labels:
+        app: grade-client
+    spec:
+      serviceAccountName: grade-client-sa
+      containers:
+      - name: grade-client
+        image: curlimages/curl
+        command: ["sleep", "infinity"]
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        

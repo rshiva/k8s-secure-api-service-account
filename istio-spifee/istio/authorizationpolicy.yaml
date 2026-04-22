@@ -1,0 +1,16 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+ name: grade
+ namespace: grade-demo
+spec:
+ selector:
+   matchLabels:
+     app: grade-submission
+ action: ALLOW
+ rules:
+ - from:
+   - source:
+       principals: ["cluster.local/ns/grade-demo/sa/grade-client-sa"]
+      #  namespaces: ["grade-demo"]   # ← same block = AND logic
+      # caller must be grade-client-sa AND must be in grade-demo namespace.
