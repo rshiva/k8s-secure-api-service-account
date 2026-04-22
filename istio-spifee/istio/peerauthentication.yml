@@ -1,0 +1,8 @@
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  namespace: grade-demo
+  name: 'grade-peer-policy'
+spec:
+  mtls:
+    mode: STRICT
